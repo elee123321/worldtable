@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WorldTable — Recipes from Every Corner of the World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --coral:#C8452A;--coral-hover:#A83820;--coral-light:#F5EDE9;--coral-mid:#E8C4B4;
+  --cream:#FAF7F2;--white:#FFFFFF;
+  --ink:#1A1410;--ink-mid:#4A3F38;--ink-light:#8C7B72;--ink-faint:#BFB5AF;
+  --sage:#5A7A5C;--sage-light:#EAF1EA;
+  --amber:#C47B20;--amber-light:#FDF3E0;
+  --border:rgba(26,20,16,0.10);--border-strong:rgba(26,20,16,0.18);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:16px;}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(250,247,242,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 48px;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Lora',serif;font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-0.4px;text-decoration:none;}
+.logo em{color:var(--coral);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-link{font-size:14px;color:var(--ink-light);text-decoration:none;transition:color .2s;}
+.nav-link:hover{color:var(--ink);}
+.btn{display:inline-block;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border:none;border-radius:6px;text-decoration:none;transition:all .15s;}
+.btn-primary{background:var(--coral);color:#fff;padding:9px 22px;}
+.btn-primary:hover{background:var(--coral-hover);}
+.btn-outline{background:transparent;color:var(--ink);padding:9px 22px;border:1px solid var(--border-strong);}
+.btn-outline:hover{background:rgba(26,20,16,0.05);}
+.btn-large{padding:14px 32px;font-size:16px;border-radius:8px;}
+.btn-full{width:100%;padding:15px;font-size:16px;border-radius:8px;text-align:center;}
+
+/* ── HERO ── */
+.hero{background:var(--coral-light);padding:72px 48px 64px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:100%;}
+.hero-eyebrow{font-size:12px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--coral);margin-bottom:16px;}
+.hero h1{font-family:'Lora',serif;font-size:46px;font-weight:600;line-height:1.18;color:var(--ink);margin-bottom:20px;letter-spacing:-0.5px;}
+.hero h1 em{color:var(--coral);font-style:italic;}
+.hero-sub{font-size:17px;color:var(--ink-mid);margin-bottom:32px;line-height:1.7;max-width:440px;}
+.hero-form{display:flex;gap:10px;max-width:440px;}
+.hero-form input{flex:1;height:46px;border:1px solid var(--border-strong);border-radius:8px;padding:0 16px;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--white);color:var(--ink);outline:none;transition:border-color .2s;}
+.hero-form input:focus{border-color:var(--coral);}
+.hero-form input::placeholder{color:var(--ink-faint);}
+.hero-note{font-size:12px;color:var(--ink-light);margin-top:10px;}
+.hero-visual{position:relative;}
+.hero-card{background:var(--white);border-radius:16px;border:1px solid var(--border);overflow:hidden;}
+.hero-card-img{background:linear-gradient(135deg,#E8C4B4 0%,#F5EDE9 100%);height:220px;display:flex;align-items:center;justify-content:center;font-size:88px;}
+.hero-card-body{padding:20px 24px 24px;}
+.hero-card-tag{display:inline-block;background:var(--coral-light);color:var(--coral);font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.hero-card-title{font-family:'Lora',serif;font-size:20px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.hero-card-desc{font-size:13px;color:var(--ink-light);margin-bottom:16px;line-height:1.5;}
+.hero-card-meta{display:flex;gap:18px;}
+.meta-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-light);}
+.meta-item svg{width:14px;height:14px;flex-shrink:0;}
+.badge-free{display:inline-flex;align-items:center;gap:5px;background:var(--sage-light);color:var(--sage);font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;margin-top:14px;}
+
+/* ── SECTION WRAPPER ── */
+.section{padding:64px 48px;}
+.section-alt{background:var(--white);}
+.section-label{font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;}
+.section-title{font-family:'Lora',serif;font-size:32px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-0.3px;}
+.section-sub{font-size:15px;color:var(--ink-light);margin-bottom:36px;max-width:520px;line-height:1.6;}
+
+/* ── CATEGORIES ── */
+.cats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.cat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;transition:border-color .2s,transform .15s;}
+.cat-card:hover{border-color:var(--coral-mid);transform:translateY(-1px);}
+.section-alt .cat-card{background:var(--cream);}
+.cat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.cat-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:2px;}
+.cat-count{font-size:12px;color:var(--ink-light);}
+.blurred-row{filter:blur(5px);pointer-events:none;user-select:none;margin-top:12px;}
+.unlock-strip{background:var(--coral-light);border:1px solid var(--coral-mid);border-radius:12px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;flex-wrap:wrap;}
+.unlock-strip-text strong{display:block;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:2px;}
+.unlock-strip-text span{font-size:13px;color:var(--ink-mid);}
+
+/* ── FEATURES ── */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.feat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 20px;}
+.feat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.feat-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px;}
+.feat-desc{font-size:13px;color:var(--ink-light);line-height:1.55;}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 20px;}
+.stars{color:var(--amber);font-size:13px;margin-bottom:10px;}
+.testi-text{font-family:'Lora',serif;font-size:14px;font-style:italic;color:var(--ink-mid);line-height:1.65;margin-bottom:14px;}
+.testi-author{font-size:12px;font-weight:500;color:var(--ink);}
+.testi-loc{font-size:12px;color:var(--ink-faint);}
+
+/* ── PAYWALL ── */
+.paywall-wrap{max-width:520px;margin:0 auto;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:40px 40px 36px;text-align:center;}
+.paywall-eyebrow{font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;}
+.paywall-price{font-family:'Lora',serif;font-size:52px;font-weight:600;color:var(--ink);line-height:1;margin-bottom:6px;}
+.paywall-price-note{font-size:14px;color:var(--ink-light);margin-bottom:28px;}
+.perks{list-style:none;text-align:left;margin-bottom:28px;}
+.perks li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-mid);padding:6px 0;border-bottom:1px solid var(--border);}
+.perks li:last-child{border-bottom:none;}
+.perk-check{width:20px;height:20px;background:var(--sage-light);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.perk-check svg{width:11px;height:11px;}
+.guarantee{font-size:12px;color:var(--ink-faint);margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.guarantee svg{width:14px;height:14px;flex-shrink:0;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.footer-logo{font-family:'Lora',serif;font-size:18px;color:rgba(255,255,255,0.85);}
+.footer-logo em{color:var(--coral-mid);font-style:normal;}
+.footer-links{display:flex;gap:20px;}
+.footer-link{font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color .2s;}
+.footer-link:hover{color:rgba(255,255,255,0.8);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links .nav-link{display:none;}
+  .hero{grid-template-columns:1fr;padding:48px 20px;}
+  .hero h1{font-size:32px;}
+  .hero-form{flex-direction:column;}
+  .section{padding:48px 20px;}
+  .cats-grid{grid-template-columns:repeat(2,1fr);}
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid{grid-template-columns:1fr;}
+  .paywall-wrap{padding:28px 20px;}
+  footer{flex-direction:column;align-items:flex-start;padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">world<em>table</em></a>
+  <div class="nav-links">
+    <a href="#categories" class="nav-link">Browse</a>
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#" class="btn btn-outline">Sign in</a>
+    <a href="#pricing" class="btn btn-primary">Get access</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">New recipe every day</p>
+    <h1>Recipes from every corner<br>of the <em>world</em></h1>
+    <p class="hero-sub">Get today's featured meal free. Unlock 1,200+ recipes, meal plans, and instant grocery lists for less than a coffee.</p>
+    <div class="hero-form">
+      <input type="email" placeholder="your@email.com" />
+      <button class="btn btn-primary" style="height:46px;white-space:nowrap;padding:0 24px;">Get today's recipe</button>
+    </div>
+    <p class="hero-note">Free. No card required. Unsubscribe anytime.</p>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-img">🫕</div>
+      <div class="hero-card-body">
+        <span class="hero-card-tag">Today's meal · Morocco</span>
+        <h3 class="hero-card-title">Lamb &amp; apricot tagine</h3>
+        <p class="hero-card-desc">Tender slow-braised lamb with sweet apricots, warm spices, and toasted almonds over fluffy couscous.</p>
+        <div class="hero-card-meta">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            55 min
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Serves 4
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            480 cal
+          </span>
+        </div>
+        <div class="badge-free">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Free today
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section section-alt" id="categories">
+  <p class="section-label">Browse the library</p>
+  <h2 class="section-title">Every cuisine. Every lifestyle.</h2>
+  <p class="section-sub">From 10-minute weeknights to slow-cooked weekend projects — organised the way you actually cook.</p>
+
+  <div class="cats-grid">
+    <div class="cat-card">
+      <div class="cat-icon" style="background:#F5EDE9;">🌍</div>
+      <div><p class="cat-name">World cuisines</p><p class="cat-count">195 countries covered</p></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon" style="background:#EAF1EA;">🥗</div>
+      <div><p class="cat-name">Healthy</p><p class="cat-count">340 recipes</p></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon" style="background:#FDF3E0;">⚡</div>
+      <div><p class="cat-name">10-minute meals</p><p class="cat-count">180 recipes</p></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon" style="background:#EAF1EA;">💪</div>
+      <div><p class="cat-name">High protein</p><p class="cat-count">210 recipes</p></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon" style="background:#EEEDFE;">🌱</div>
+      <div><p class="cat-name">Plant-based</p><p class="cat-count">290 recipes</p></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon" style="background:#F5EDE9;">🎉</div>
+      <div><p class="cat-name">Entertaining</p><p class="cat-count">150 recipes</p></div>
+    </div>
+  </div>
+
+  <div class="blurred-row">
+    <div class="cats-grid">
+      <div class="cat-card"><div class="cat-icon" style="background:#F5EDE9;">🍜</div><div><p class="cat-name">Asian</p><p class="cat-count">320 recipes</p></div></div>
+      <div class="cat-card"><div class="cat-icon" style="background:#EAF1EA;">🫙</div><div><p class="cat-name">Meal prep</p><p class="cat-count">95 recipes</p></div></div>
+      <div class="cat-card"><div class="cat-icon" style="background:#FDF3E0;">🍕</div><div><p class="cat-name">Comfort food</p><p class="cat-count">175 recipes</p></div></div>
+    </div>
+  </div>
+
+  <div class="unlock-strip">
+    <div class="unlock-strip-text">
+      <strong>Unlock all 1,200+ recipes</strong>
+      <span>Plus meal planner, grocery lists &amp; macro tracking</span>
+    </div>
+    <a href="#pricing" class="btn btn-primary">Unlock for $14.99</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <p class="section-label">Why members love it</p>
+  <h2 class="section-title">More than just recipes</h2>
+  <p class="section-sub">Tools that make cooking easier, not just prettier.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon" style="background:#F5EDE9;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8452A" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <p class="feat-title">Weekly meal planner</p>
+      <p class="feat-desc">Plan your whole week in minutes. Drag, drop, done.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:#EAF1EA;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A7A5C" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <p class="feat-title">Auto grocery list</p>
+      <p class="feat-desc">One click turns any recipe into a ready-to-shop list.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:#FDF3E0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C47B20" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <p class="feat-title">Macro tracking</p>
+      <p class="feat-desc">Calories, protein, carbs, fat — shown for every dish.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:#EEEDFE;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <p class="feat-title">Serving scaler</p>
+      <p class="feat-desc">Cook for 2 or 20 — every ingredient scales instantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt">
+  <p class="section-label">What people are saying</p>
+  <h2 class="section-title">Loved by home cooks</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I've cooked from 14 countries now. My family actually looks forward to dinner again."</p>
+      <p class="testi-author">Sarah M.</p>
+      <p class="testi-loc">Minneapolis, MN</p>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The 10-minute section alone is worth it. A complete lifesaver on busy weeknights."</p>
+      <p class="testi-author">James K.</p>
+      <p class="testi-loc">Austin, TX</p>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The grocery list feature is insane. I haven't forgotten an ingredient in three months."</p>
+      <p class="testi-author">Priya T.</p>
+      <p class="testi-loc">Seattle, WA</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / PAYWALL -->
+<section class="section" id="pricing" style="background:var(--coral-light);">
+  <div class="paywall-wrap">
+    <p class="paywall-eyebrow">One-time payment</p>
+    <p class="paywall-price">$14.99</p>
+    <p class="paywall-price-note">Lifetime access &middot; No subscription &middot; No renewals</p>
+    <ul class="perks">
+      <li>
+        <span class="perk-check"><svg viewBox="0 0 24 24" fill="none" stroke="#5A7A5C" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        1,200+ recipes across 80+ cuisines
+      </li>
+      <li>
+        <span class="perk-check"><svg viewBox="0 0 24 24" fill="none" stroke="#5A7A5C" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        Weekly meal planner
+      </li>
+      <li>
+        <span class="perk-check"><svg viewBox="0 0 24 24" fill="none" stroke="#5A7A5C" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        Instant grocery list generator
+      </li>
+      <li>
+        <span class="perk-check"><svg viewBox="0 0 24 24" fill="none" stroke="#5A7A5C" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        Macro &amp; calorie breakdown on every recipe
+      </li>
+      <li>
+        <span class="perk-check"><svg viewBox="0 0 24 24" fill="none" stroke="#5A7A5C" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        Serving scaler for any group size
+      </li>
+      <li>
+        <span class="perk-check"><svg viewBox="0 0 24 24" fill="none" stroke="#5A7A5C" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        New recipes added every week
+      </li>
+    </ul>
+    <a href="#" class="btn btn-primary btn-full">Get lifetime access — $14.99</a>
+    <p class="guarantee">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      30-day money-back guarantee. No questions asked.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">world<em>table</em></span>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Privacy</a>
+    <a href="#" class="footer-link">Terms</a>
+    <a href="#" class="footer-link">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
